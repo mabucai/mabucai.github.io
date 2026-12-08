@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17293d"><title>Aircheck · Optiver 面试复述室</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M11 5 5.5 9H2.8v6h2.7l5.5 4zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1Zm0 0v14"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M3 5h11M8 3v2m-3 4c2 3.5 5 5 8 6M12 5c-1 5-4 9-9 11m11 4 4-11 4 11m-6.5-3h5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="11" width="4.5" height="8" rx="2"/><rect x="16.5" y="11" width="4.5" height="8" rx="2"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6m-4-16-2 20"/></symbol>
+</defs></svg>
+<header><div class="mast"><a class="brand" href="#top" aria-label="Aircheck 回到页首"><img src="mark.svg" alt="">Aircheck</a><div class="workspace-tabs"><button id="openCode" type="button">代码练习</button><button id="openOral" type="button">口语复述</button></div><span id="totalDone" class="global-stat"></span></div></header>
+<main id="top">
+<section class="hero" aria-label="Optiver 面试复述室">
+  <div class="hero-copy"><h1>Optiver 面试复述室</h1><p>听清提问，看稿跟读，再用自己的话回答。</p></div>
+  <svg class="radar" viewBox="0 0 650 160" aria-hidden="true">
+    <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#547897" opacity=".22"/></pattern><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".28" stop-color="white"/></linearGradient><mask id="m"><path fill="url(#fade)" d="M0 0h650v160H0z"/></mask></defs>
+    <g mask="url(#m)"><path fill="url(#grid)" d="M0 0h650v160H0z"/><g fill="none" stroke="#6a8aa6" opacity=".47" stroke-width=".8"><circle cx="442" cy="72" r="56"/><circle cx="442" cy="72" r="109"/><circle cx="442" cy="72" r="161"/><path d="M442 0v160m-193-88h400" stroke-dasharray="3 7"/><path d="m242 156 98-130 91 61 124-79 58 75" stroke-dasharray="2 6"/></g>
+    <path d="M58 158C128 155 147 127 181 123S315 137 380 97 502 28 586 31" fill="none" stroke="#bdf1aa" stroke-width="1.7" stroke-dasharray="4 5"/><path d="M179 123C279 133 318 126 382 96L442 72" fill="none" stroke="#c0efb2" stroke-width="2"/><g fill="#c4efb5"><circle cx="179" cy="123" r="3.8"/><circle cx="586" cy="31" r="3.8"/></g><g fill="none" stroke="#c0efb2" opacity=".65"><circle cx="179" cy="123" r="8"/><circle cx="586" cy="31" r="8"/></g><g fill="#cfddd9" font-size="11" letter-spacing="1.8" font-family="monospace"><text x="160" y="102">LAX</text><text x="564" y="56">JFK</text></g>
+    <g transform="translate(442 72) rotate(63)"><path d="M0-42c4 0 6 9 6 16l.4 17 34 21c2 1 3 3 3 7l-37-11-.4 17 10 8v4L0 33l-16 4v-4l10-8-.4-17-37 11c0-4 1-6 3-7l34-21 .4-17c0-7 2-16 6-16Z" fill="#dcebed" stroke="#f9fff9" stroke-width="1.3"/><path d="M0-35V31M-35 13l29-14m41 14L6-1" fill="none" stroke="#8399a6" stroke-width="1"/></g></g>
+  </svg>
+</section>
+<div class="layout">
+  <aside aria-label="练习目录">
+    <div class="side-head"><h2><svg class="ic"><use href="#list"/></svg>练习目录</h2><button id="menuBtn" class="mobile-only small" aria-expanded="false">展开目录</button></div>
+    <div class="rounds" aria-label="选择轮次"><button id="round0">第一轮</button><button id="round1">第二轮</button></div>
+    <div id="navBody"><div class="subject" id="subject"></div><nav id="scenes" aria-label="本轮场景"></nav></div>
+    <div class="progress-block"><div><span>本轮进度</span><span id="roundProgress"></span></div><progress id="progress" value="0" max="1" aria-label="本轮已练进度"></progress></div>
+  </aside>
+  <section class="practice" aria-label="当前对话" id="practice">
+    <div class="work-head"><div><div class="location" id="location"></div><h2 id="sceneTitle" tabindex="-1"></h2></div><div class="modes" aria-label="练习模式"><button id="readMode"><svg class="ic"><use href="#book"/></svg>看稿跟读</button><button id="recallMode"><svg class="ic"><use href="#mic"/></svg>脱稿复述</button></div></div>
+    <article id="conversation"></article>
+    <div id="controls" class="controls"></div>
+    <div id="codeBox"></div>
+    <div id="srStatus" role="status" aria-live="polite"></div>
+  </section>
+</div>
+<section id="coding" aria-label="面试代码练习" hidden>
+  <div class="lab-heading"><div><h1>面试代码练习</h1><p>读左侧题面，在右侧修改 Python。卡住时，一次看一条提示。</p></div><label>当前题目<select id="exercise"></select></label></div>
+  <div class="lab-panes">
+    <section class="brief-pane" aria-label="题面和提示"><div class="brief-body"><div id="labStage" class="location"></div><h2 id="labTitle"></h2><p class="interviewer-prompt" id="labQuestion" lang="en"></p><div id="labBrief"></div><h3>走一遍样例</h3><p id="labExample"></p><h3>从哪里开始写？</h3><p id="labFirst"></p><div id="hintList"></div><div class="hint-actions"><button class="control secondary" id="hintNext">看下一条提示</button><button class="small" id="hideHints" hidden>收起提示</button></div></div></section>
+    <section class="edit-pane" aria-label="Python 代码和运行结果"><div class="edit-head"><span id="filename"></span><span id="draftState" role="status"></span></div><div class="code-toolbar"><div class="editor-tabs"><button id="myDraft">我的代码</button><button id="seeRef">复盘代码</button></div><select id="jumpDef" aria-label="定位类或函数"></select><button class="small" id="resetDraft">恢复起始代码</button></div>
+      <div class="code-field"><div id="gutter" aria-hidden="true"></div><textarea id="pyEditor" aria-label="Python 代码编辑器" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea></div>
+      <div class="runbar"><button id="runCase" class="control primary">运行样例</button><button id="runSource" class="control secondary">运行代码</button><button id="stopRun" class="small" hidden>停止</button><span>Ctrl + Enter 运行样例</span></div><div class="lab-results"><h3>运行结果</h3><p id="runState" role="status" aria-live="polite"></p><div id="results"></div><pre id="stdout" hidden></pre></div>
+    </section>
+  </div>
+</section>
+<footer>根据两轮面试记录整理；题面和起始代码为练习还原，完整代码来自你的复盘稿。</footer>
+</main>
+<script src="dialogue.js"></script><script src="code.js"></script><script src="app.js"></script><script src="exercises.js"></script><script src="lab.js"></script>
+</body></html>
