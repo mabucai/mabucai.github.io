@@ -129,6 +129,8 @@ main {padding:32px 0 28px}
 .r.group .left .chev .i {width:16px;height:16px}
 .r.group .left .chev[aria-expanded=false] .i {transform:rotate(-90deg)}
 .taskEdit {font-size:13.5px;font-weight:450;color:#e9e0f5;padding:0}
+.task .addSpan {color:var(--muted);flex:none}
+.task .addSpan:hover:not(:disabled) {color:var(--accent);background:var(--wash)}
 .task .duration {color:var(--gold);font-weight:550}
 .duration {min-width:48px;justify-content:center;color:var(--quiet);font-size:13px;font-weight:450;height:28px}
 .handle {margin-left:1px;cursor:grab;touch-action:none;color:#877599;flex:none;width:22px;height:28px}
@@ -153,6 +155,22 @@ main {padding:32px 0 28px}
 .bar.cut-left {border-radius:0 7px 7px 0}
 .bar.cut-right {border-radius:7px 0 0 7px}
 .bar.cut-left .edge:first-child,.bar.cut-right .edge:last-child {display:none}
+.bar.segment {height:17px;border-radius:5px;transform:translateY(1px)}
+.segment-tag {position:absolute;display:flex;align-items:center;justify-content:center;gap:6px;transform:translateX(-50%);bottom:100%;height:25px;color:var(--ink);font-size:13px;font-weight:550;cursor:grab}
+.segment-tag small {color:var(--strong);font-weight:500;font-size:12px}
+.segment-tag .mark,#milestoneKey,.checkline .mark {color:var(--gold)}
+.segment-tag .mark {font-size:10px;margin-right:-3px}
+.bar.segment .edge {top:-1px;bottom:-5px;width:min(12px,30%)}
+.bar.segment .edge:after {top:calc(50% - 7px);height:10px}
+.bar.segment.narrow .edge {width:calc(7px + 25%)}
+.bar.segment.narrow .edge:after {background:var(--strong)}
+.bar.segment.narrow .edge:first-child:after {left:2px}
+.bar.segment.narrow .edge:last-child:after {left:auto;right:2px}
+.bar.segment:hover .segment-tag {color:var(--strong)}
+.bar.segment.dragging .segment-tag {opacity:0}
+.bar.segment:focus-visible .segment-tag {text-decoration:underline}
+.task .track {cursor:cell}
+#milestoneKey {font-size:12px;margin-right:auto;margin-left:18px}
 .off {position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:var(--paint);color:var(--tone);width:23px;height:22px}
 .off:hover:not(:disabled){background:var(--paint);filter:brightness(.93)}
 .off.before {left:5px}.off.after {right:5px}
@@ -178,6 +196,7 @@ body.expanded,body:has(dialog[open]) {overflow:hidden}
 .insert:before {content:"";position:absolute;left:4px;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px #ffd17360}
 #hint,#toast {position:fixed;z-index:40;pointer-events:none;border-radius:7px;color:white;background:#37264f;padding:7px 12px;font-size:12.5px;box-shadow:0 5px 16px #17244022;font-variant-numeric:tabular-nums;white-space:nowrap}
 #toast {bottom:30px;left:50%;transform:translateX(-50%);max-width:92vw;font-size:14px;padding:10px 18px;white-space:normal}
+#hint {max-width:96vw;white-space:normal;overflow-wrap:anywhere}
 #menu {position:fixed;z-index:30;width:min(300px,92vw);box-shadow:0 10px 42px #222f5021,0 1px 6px #222f500d;border:1px solid #5a4374;background:var(--surface);border-radius:13px;padding:7px}
 #menu div.list {max-height:36vh;overflow-y:auto}
 #menu button {width:100%;height:38px;justify-content:flex-start;text-align:left;padding:0 12px;gap:10px;font-size:13.5px}
@@ -197,6 +216,14 @@ h2 {color:var(--accent);font-size:20px;letter-spacing:-.4px}
 .d-foot {border-top:1px solid var(--rule);padding-top:16px;padding-bottom:16px;justify-content:flex-end}
 .d-foot .btn {font-size:13.5px;height:37px;padding:0 15px}
 .d-body .field,.d-body label {display:block;min-width:0}
+.d-body label.checkline {display:flex;gap:8px;align-items:center;cursor:pointer;font-size:13.5px}
+.checkline input {width:16px;height:16px;accent-color:var(--accent);margin:0;cursor:pointer}
+.segmentsList {display:grid;gap:3px;font-variant-numeric:tabular-nums;max-height:184px;overflow:auto}
+.segmentsList div {display:flex;align-items:center;gap:9px;font-size:13px;color:var(--quiet)}
+.segmentsList span:first-child {flex:1;color:var(--ink)}
+.segmentsList b {min-width:39px;text-align:right;color:var(--gold)}
+.segmentsList summary {cursor:pointer;color:var(--accent);font-size:13px}
+.segmentsList[open] summary {margin-bottom:7px}
 .caption {display:block;font-size:13px;font-weight:550;color:var(--ink);margin-bottom:6px}
 .fields {display:flex;flex-direction:column;gap:16px}
 .fields .cols {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px}
@@ -290,7 +317,8 @@ input::placeholder,textarea::placeholder {color:#a99abc}
   .top .ghost {width:30px;gap:0;height:32px;padding:0}.top .ghost span,.top .ghost .small,.top .splitter,.top .optional,.top #importBtn {display:none}
   .top .i{width:16px;height:16px}
   .head .grow{flex-basis:100%;width:100%}.head {gap:14px}.head h1{font-size:23px}
-  #meta{font-size:12.5px;gap:7px;margin-top:6px}
+  #meta{font-size:12.5px;gap:3px 8px;margin-top:6px}
+  #meta>.flex{flex-basis:100%}#meta>.flex+.dot{display:none}
   .head .gap{gap:8px;width:100%}.head .btn{flex:1}
   .head .btn.primary {flex:1.1}
   .board {border-radius:11px}
@@ -299,6 +327,8 @@ input::placeholder,textarea::placeholder {color:#a99abc}
   .steps button{min-width:29px;height:26px;padding:0 4px}
   .r .left,.r.axis .left{padding:0 4px;gap:2px}
   .r .handle{margin:0;width:16px}.r .duration{min-width:29px;font-size:11.5px}
+  .task .addSpan {width:16px}.task .addSpan .i {width:14px}
+  #milestoneKey {font-size:11px;margin-left:4px}
   .groupEdit,.taskEdit{font-size:12.5px}.groupEdit{padding:0;gap:4px}.swatch{width:7px;height:7px}
   .r.group .left{padding-left:1px}.r.group .tiny {width:21px}.r.axis .left{padding-left:8px;font-size:12.5px}
   .groupEdit .badge,.taskEdit .i {display:none}.bar-text{font-size:12px}#bottom{padding:0 7px;height:42px}
@@ -378,12 +408,13 @@ input::placeholder,textarea::placeholder {color:#a99abc}
     <div class="scroll" id="scroll"><div id="table"></div></div>
     <div id="bottom" class="flex space">
       <button id="groupAdd" class="ghost"><i data-i="plus"></i>添加分组</button>
+      <span id="milestoneKey" hidden>◆ 验收</span>
       <span class="soft" id="calNote"></span>
     </div>
   </section>
   <div class="foot">
-    <span><i data-i="move"></i>拖动事项条改日期</span>
-    <span><i data-i="resize"></i>拖动两端改工期</span>
+    <span><i data-i="plus"></i>点行内加号或双击空白处添加时间段</span>
+    <span><i data-i="resize"></i>拖动色条改日期，拉动两端改工期</span>
     <span><i data-i="grip"></i>拖动左侧手柄排序</span>
     <button class="ghost" id="help"><i data-i="help"></i>使用帮助</button>
   </div>
@@ -506,23 +537,34 @@ function lastDay(start,days,p=plan) {
   return lo;
 }
 const endOf=(t,p=plan)=>lastDay(t.start,t.days,p);
-const makeTask=(name,start,days=1)=>({id:id(),name,start,days});
+const makeSegment=(name,start,days=1)=>({id:id(),name,start,days});
+const makeRow=(name,segments)=>({id:id(),name,segments});
+const makeTask=(name,start,days)=>makeRow(name,[makeSegment(name,start,days)]);
+const single=t=>t.segments.length===1&&t.segments[0].name===t.name&&!t.segments[0].milestone;
+const effort=t=>t.segments.reduce((days,s)=>days+s.days,0);
+const segmentBy=(t,sid)=>t.segments.find(s=>s.id===sid);
 const makeGroup=(name,color=0,items=[])=>({id:id(),name,color,items});
 const makePlan=(title,base)=>({id:id(),title,base,week:[0,1,2,3,4],off:[],groups:[]});
 function example(){
   const a=monday(today()),p=makePlan('品牌官网改版计划',a);
   p.groups=[
-    makeGroup('需求与策划',0,[makeTask('需求调研',a,3),makeTask('信息架构',a+1,4)]),
+    makeGroup('需求与策划',0,[makeRow('需求调研',[makeSegment('访谈',a,2),makeSegment('评审',a+4,1)]),makeTask('信息架构',a+1,4)]),
     makeGroup('设计与开发',1,[makeTask('页面原型',a+3,4),makeTask('视觉设计',a+8,5),makeTask('前端开发',a+10,5)]),
-    makeGroup('测试与发布',2,[makeTask('功能测试',a+15,3),makeTask('上线发布',a+17,2)])
+    makeGroup('测试与发布',2,[makeRow('功能测试',[makeSegment('首测',a+11,1),makeSegment('回归',a+15,2)]),makeTask('上线发布',a+17,2)])
   ];
   return p;
 }
 function range(items,p=plan) {
-  if(!items.length) return {a:p.base,b:p.base,days:0,total:0};
-  const a=Math.min(...items.map(t=>t.start)),b=Math.max(...items.map(t=>endOf(t,p)));
-  return {a,b,days:countDays(a,b,p),total:items.length};
+  let a=Infinity,b=-Infinity,count=0,milestones=0;
+  for(const t of items)for(const s of t.segments){
+    a=Math.min(a,s.start);b=Math.max(b,endOf(s,p));
+    count++;
+    if(s.milestone)milestones++;
+  }
+  if(!count)a=b=p.base;
+  return {a,b,days:count?countDays(a,b,p):0,total:items.length,count,milestones};
 }
+const itemCount=r=>r.count>r.total?`${r.total} 行 · ${r.count} 个时间段`:`${r.total} 个事项`;
 const summary=(p=plan)=>range(p.groups.flatMap(g=>g.items),p);
 const groupBy=gid=>plan.groups.find(g=>g.id===gid);
 const owner=tid=>plan.groups.find(g=>g.items.some(t=>t.id===tid));
@@ -553,10 +595,14 @@ function check(p) {
     if(rows>MAX_ROWS) throw Error(`单张计划表最多 ${MAX_ROWS} 行（含分组）。`);
     for(const t of g.items){
       unique(t.id);
-      if(!validName(t.name)||!validDay(t.start)||!working(t.start,p)) throw Error('请检查事项名称和开始日期。');
+      if(!validName(t.name)||!Array.isArray(t.segments)||!t.segments.length) throw Error('每行需要一个名称和至少一个时间段。');
       if(t.notes!==undefined&&(typeof t.notes!=='string'||t.notes.length>4000)) throw Error('事项备注应为不超过 4,000 字的文本。');
-      if(!Number.isInteger(t.days)||t.days<1||t.days>MAX_DAYS||!validDay(endOf(t,p)))
-        throw Error('请检查工期或结束日期。');
+      for(const s of t.segments){
+        unique(s.id);
+        if(!validName(s.name)||!validDay(s.start)||!working(s.start,p))throw Error('请检查时间段名称和开始日期。');
+        if(!Number.isInteger(s.days)||s.days<1||s.days>MAX_DAYS||!validDay(endOf(s,p)))throw Error('请检查工期或结束日期。');
+        if(s.milestone!==undefined&&typeof s.milestone!=='boolean')throw Error('验收标记必须为布尔值。');
+      }
     }
   }
   const r=summary(p);
@@ -567,19 +613,23 @@ function encode(p){
   const data=copy(p);
   data.base=iso(p.base);
   data.off=p.off.map(iso);
-  for(const g of data.groups) for(const t of g.items) t.start=iso(t.start);
-  return JSON.stringify({dayline:1,plan:data},null,2);
+  for(const g of data.groups)for(const t of g.items)for(const s of t.segments)s.start=iso(s.start);
+  return JSON.stringify({dayline:2,plan:data},null,2);
 }
 function decode(text){
   let obj;
   try {obj=JSON.parse(text)} catch {throw Error('无法读取 JSON，请选择 Dayline 的备份文件。')}
-  if(obj?.dayline!==1||!obj.plan) throw Error('请使用 Dayline 导出的 JSON 文件。');
+  if(![1,2].includes(obj?.dayline)||!obj.plan) throw Error('请使用 Dayline 导出的 JSON 文件。');
   const p=obj.plan;
+  // 旧版一行只有一段，保留原行标识、日历与备注。
+  function readRow(t){
+    const segments=obj.dayline===1?[{id:id(),name:t.name,start:fromISO(t.start),days:t.days}]:
+      t.segments.map(s=>({id:s.id,name:s.name,start:fromISO(s.start),days:s.days,milestone:s.milestone}));
+    return {id:t.id,name:t.name,notes:t.notes,segments};
+  }
   try {
     return check({id:p.id,title:p.title,base:fromISO(p.base),week:p.week,off:p.off.map(fromISO),
-      groups:p.groups.map(g=>({id:g.id,name:g.name,color:g.color,items:g.items.map(t=>({
-        id:t.id,name:t.name,start:fromISO(t.start),days:t.days,notes:t.notes
-      }))}))});
+      groups:p.groups.map(g=>({id:g.id,name:g.name,color:g.color,items:g.items.map(readRow)}))});
   } catch(e){throw e instanceof TypeError?Error('计划文件结构不完整。'):e}
 }
 function restore(){
@@ -670,13 +720,14 @@ function allFrame(r,exporting=false) {
   if(n<=168)return frame('week',r.a,r.b);
   return frame('month',r.a,r.b);
 }
+const weekWidth=r=>r.count>r.total?78:55;
 function fitPlan(compact=false){
   const r=summary();
   view=allFrame(r);
   if(compact){
     const width=$('#scroll').clientWidth-parseFloat(getComputedStyle($('#table')).getPropertyValue('--left'));
     if(view.mode==='day'&&view.n*32>width)view=frame('week',r.a,r.b);
-    if(view.mode==='week'&&view.n/7*55>width)view=frame('month',r.a,r.b);
+    if(view.mode==='week'&&view.n/7*weekWidth(r)>width)view=frame('month',r.a,r.b);
   }
   $('#scroll').scrollLeft=0;
 }
@@ -716,7 +767,7 @@ function axisData(v) {
   for(let a=v.a;a<=v.b;){
     const [,m,d]=parts(a),next=month?monthStart(a,1):a+(day?1:7);
     ticks.push({a,n:next-a,caption:day?WEEK[weekDay(a)]:'',label:day?String(d):month?m+' 月':short(a),
-      rest:day&&!working(a),monday:day&&weekDay(a)===0});
+      rest:day?!working(a):countDays(a,next-1)===0,monday:day&&weekDay(a)===0});
     a=next;
   }
   return {ticks,bands};
@@ -734,34 +785,79 @@ function measureBar(t,width,v=view){
   const pad=length<15?0:Math.min(3,length*.065);
   return {left:(start-v.a)*unit+pad,width:Math.max(3,length-2*pad),cutLeft:start!==t.start,cutRight:end!==stop};
 }
-function barMarkup(t,width){
-  const b=endOf(t);
-  const tip=`${t.name} · ${iso(t.start)} — ${iso(b)} · ${t.days} 个工作日`;
-  if(b<view.a||t.start>view.b){
-    const before=b<view.a;
-    return `<button class="off ${before?'before':'after'}" data-action="reveal" title="定位到 ${esc(tip)}" aria-label="定位到事项">${icon(before?'prev':'next','small')}</button>`;
+// 多段行的标签和色条共享坐标。相交时只在本行内分层，不挪动任何日期。
+const family=getComputedStyle(document.body).fontFamily;
+const ruler=document.createElement('canvas').getContext('2d');
+function widthOf(text,size,weight=400){
+  ruler.font=`${weight} ${size}px ${family}`;
+  return ruler.measureText(text).width;
+}
+const LANE=54;
+function layoutSegments(t,width,v,printing=false){
+  const detailed=!single(t),pieces=[],ends=[];
+  let before,after;
+  for(const s of [...t.segments].sort((a,b)=>a.start-b.start)){
+    const stop=endOf(s);
+    if(stop<v.a){before=s;continue}
+    if(s.start>v.b){after=s;break}
+    const pos=measureBar(s,width,v);
+    const piece={s,pos,lane:0};
+    if(detailed){
+      const name=(s.milestone?'◆ ':'')+s.name;
+      const tagWidth=Math.min(width-12,printing?Infinity:220,Math.ceil(widthOf(name,13,600)+widthOf(s.days+'天',13,500))+9);
+      const half=tagWidth/2;
+      let lo=0,hi=width;
+      // 短任务的标签留在所属周内，色条仍精确指向实际日期。
+      if(v.mode==='week'&&monday(s.start)===monday(stop)&&tagWidth+4<=width*7/v.n){
+        lo=(monday(s.start)-v.a)*width/v.n;
+        hi=lo+width*7/v.n;
+      }
+      const center=clamp(pos.left+pos.width/2,lo+half+2,hi-half-2);
+      const from=Math.min(pos.left-3,center-half),to=Math.max(pos.left+pos.width+3,center+half);
+      let lane=ends.findIndex(right=>right+3<=from);
+      if(lane===-1)lane=ends.length;
+      ends[lane]=to;
+      Object.assign(piece,{lane,center,tagWidth});
+    }
+    pieces.push(piece);
   }
-  const pos=measureBar(t,width);
-  const cls=['bar',pos.cutLeft?'cut-left':'',pos.cutRight?'cut-right':'',pos.width<58?'compact':'',pos.width<23?'narrow':'',pos.left>width/2?'end':''].join(' ');
-  return `<div class="${cls}" tabindex="0" role="button" aria-label="${esc(tip)}，按回车编辑" style="left:${pos.left}px;width:${pos.width}px">
-    <span class="edge" data-edge="left"></span><span class="bar-text">${esc(t.name)}</span><span class="edge" data-edge="right"></span></div>`;
+  return {pieces,detailed,lanes:Math.max(1,ends.length),before,after};
+}
+function barMarkup(layout,width){
+  const {pieces,lanes,detailed,before,after}=layout;
+  if(!pieces.length){
+    return [before,after].map((s,i)=>s?`<button class="off ${i?'after':'before'}" data-action="reveal" data-sid="${s.id}" title="定位到 ${esc(s.name)} · ${iso(s.start)}" aria-label="定位到 ${esc(s.name)}">${icon(i?'next':'prev','small')}</button>`:'').join('');
+  }
+  return pieces.map(({s,pos,lane,center,tagWidth})=>{
+    const tip=`${s.name} · ${iso(s.start)} — ${iso(endOf(s))} · ${s.days} 个工作日${s.milestone?' · 验收':''}`;
+    const cls=['bar',pos.cutLeft?'cut-left':'',pos.cutRight?'cut-right':'',pos.width<23?'narrow':'',
+      detailed?'segment':pos.width<58?'compact':'',pos.left>width/2?'end':''].join(' ');
+    const label=detailed?
+      `<span class="segment-tag" style="left:${center-pos.left}px;width:${tagWidth}px">${s.milestone?'<span class="mark">◆</span>':''}<span class="ellipsis">${esc(s.name)}</span><small>${s.days}天</small></span>`:
+      `<span class="bar-text">${esc(s.name)}</span>`;
+    return `<div class="${cls}" data-sid="${s.id}" tabindex="0" role="button" aria-label="${esc(tip)}，按回车编辑" style="top:${(lane+.5)*100/lanes}%;left:${pos.left}px;width:${pos.width}px">
+      <span class="edge" data-edge="left"></span>${label}<span class="edge" data-edge="right"></span></div>`;
+  }).join('');
 }
 function smallBtn(action,symbol,title,cls='') {
   return `<button class="icon tiny ${cls}" data-action="${action}" title="${title}" aria-label="${title}">${icon(symbol)}</button>`;
 }
 function rowHtml(g,t,width) {
-  return `<div class="r task" data-tid="${t.id}" data-gid="${g.id}" style="${colorStyle(g.color)}">
+  const layout=layoutSegments(t,width,view);
+  const height=layout.detailed?`;height:${layout.lanes*LANE}px`:'';
+  return `<div class="r task" data-tid="${t.id}" data-gid="${g.id}" style="${colorStyle(g.color)}${height}">
     <div class="left"><button class="handle" title="拖动排序或移动到其他分组" aria-label="拖动排序，或用上下键移动事项">${icon('grip')}</button>
     <button class="taskEdit" data-action="edit" title="${esc(t.name)}${t.notes?' · 查看备注':''}"><span class="ellipsis">${esc(t.name)}</span>${t.notes?icon('file'):''}</button>
-    <button class="duration" data-action="edit" title="修改工期">${t.days} 天</button></div>
-    <div class="track">${barMarkup(t,width)}</div></div>`;
+    ${smallBtn('addSegment','plus','在本行添加时间段','addSpan')}
+    <button class="duration" data-action="edit" title="${layout.detailed?'各段工期合计':'修改工期'}">${effort(t)} 天</button></div>
+    <div class="track">${barMarkup(layout,width)}</div></div>`;
 }
 function drawTable() {
   const box=$('#scroll'),table=$('#table'),r=summary();
   $$('#scale button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.scale===view.mode));
   const left=parseFloat(getComputedStyle(table).getPropertyValue('--left'));
   const {bands,ticks}=axisData(view);
-  const step=view.mode==='day'?32:view.mode==='week'?55:51;
+  const step=view.mode==='day'?32:view.mode==='week'?weekWidth(r):51;
   const minWidth=left+ticks.length*step;
   table.style.minWidth=minWidth+'px';
   const w=table.clientWidth-left;
@@ -775,7 +871,7 @@ function drawTable() {
     <span class="grow">事项名称</span><span class="duration flex">工期</span></div>
     <div class="track"><div class="months">${bands.map(b=>`<div class="band" style="${spanCSS(b.a,b.n)}">${bandName(b,b.n*w/view.n)}</div>`).join('')}</div>
     <div class="ticks" aria-label="${weekLabels}">${ticks.map(t=>`<div class="tick band ${t.rest?'rest':''} ${t.monday?'monday':''} ${now>=t.a&&now<t.a+t.n?'now':''}" title="${iso(t.a)}${t.rest?' · 休息日':''}" style="${spanCSS(t.a,t.n)}">
-      ${t.caption?`<span>${t.caption}</span>`:''}<b>${t.label}</b></div>`).join('')}</div></div></div>`;
+      ${t.caption?`<span>${t.caption}</span>`:''}<b>${t.label}${t.rest&&!t.caption?' 休':''}</b></div>`).join('')}</div></div></div>`;
   if(now>=view.a&&now<=view.b&&r.total)html+=`<div class="nowLine" style="left:${left+(now-view.a+.5)*w/view.n}px"></div>`;
   for(const g of plan.groups){
     const gr=range(g.items),collapsed=folded.has(g.id);
@@ -801,7 +897,8 @@ function render(){
   document.title=plan.title+' · Dayline';
   const r=summary();
   const fmt=r.total?`${dateText(r.a)} – ${dateText(r.b)}`:'开始于 '+dateText(plan.base);
-  $('#meta').innerHTML=`<span class="flex">${icon('calendar')}${fmt}</span><i class="dot"></i><span><b>${r.total}</b> 个事项</span>${r.total?`<i class="dot"></i><span><b>${r.days}</b> 个工作日</span>`:''}`;
+  $('#meta').innerHTML=`<span class="flex">${icon('calendar')}${fmt}</span><i class="dot"></i><span>${itemCount(r).replace(/\d+/g,'<b>$&</b>')}</span>${r.total?`<i class="dot"></i><span><b>${r.days}</b> 个工作日</span>`:''}`;
+  $('#milestoneKey').hidden=!r.milestones;
   const excluded=plan.off.filter(d=>d>=r.a&&d<=r.b&&plan.week.includes(weekDay(d))).length;
   $('#calNote').textContent=`每周 ${plan.week.length} 个工作日${excluded?' · 期间另休 '+excluded+' 天':''}`;
   $('#undo').disabled=!past.length;$('#redo').disabled=!future.length;
@@ -813,15 +910,16 @@ function showDate(d){
   const scroll=$('#scroll'),w=$('.axis .track')?.clientWidth;
   if(w)scroll.scrollLeft=Math.max(0,(d-view.a)*w/view.n-w/view.n);
 }
-function focusRow(tid) {
+function focusRow(tid,sid) {
   const row=$('#table [data-tid="'+tid+'"]');
   if(!row)return;
   const t=taskBy(tid),track=row.querySelector('.track'),scroll=$('#scroll');
-  const pos=measureBar(t,track.clientWidth);
+  const s=segmentBy(t,sid)||t.segments[0];
+  const pos=measureBar(s,track.clientWidth);
   const visible=scroll.clientWidth-row.querySelector('.left').offsetWidth;
   if(pos.left<scroll.scrollLeft||pos.left+pos.width>scroll.scrollLeft+visible)
     scroll.scrollLeft=Math.max(0,pos.left-(visible-Math.min(visible,pos.width))/2);
-  const rect=row.getBoundingClientRect(),box=scroll.getBoundingClientRect();
+  const rect=(row.querySelector(`.bar[data-sid="${s.id}"]`)||row).getBoundingClientRect(),box=scroll.getBoundingClientRect();
   if(rect.bottom>box.bottom)scroll.scrollTop+=rect.bottom-box.bottom;
   if(rect.top<box.top+$('.axis').offsetHeight)scroll.scrollTop-=box.top+$('.axis').offsetHeight-rect.top;
   if(box.top<0||row.getBoundingClientRect().bottom>innerHeight)row.scrollIntoView({block:'nearest'});
@@ -910,44 +1008,20 @@ function editGroup(gid){
     commit(()=>plan.groups.splice(pos,1));
   });
 }
-function editTask(tid,gid){
-  const t=taskBy(tid);
-  const g=owner(tid)||groupBy(gid)||plan.groups.at(-1);
-  const first=t?.start??snap(g?.items.length?range(g.items).b+1:plan.base);
-  const options=plan.groups.map(o=>`<option value="${o.id}" ${g===o?'selected':''}>${esc(o.name)}</option>`).join('');
-  const defaultGroup=g?'':'计划事项';
-  const body=`<div class="fields">
-    ${field('事项名称',nameField(t?.name,'例如：整理访谈记录'))}
-    ${field('所属分组',`<select id="selGroup">${options}<option value="new">＋ 新建分组</option></select>`)}
-    <input id="quickGroup" value="${defaultGroup}" maxlength="100" aria-label="新分组名称" placeholder="输入新分组名称" ${g?'hidden':''}>
-    <div class="dates">
-      ${field('开始日期',dateField('start',first))}${field('结束日期',dateField('end',t?endOf(t):first))}
-      ${field('工期（天）',daysField(t?.days??1),'daysfield')}
-    </div>
-    <div class="note" id="dateInfo"></div>
-    ${field('备注（可选）',`<textarea id="notes" class="${t?.notes?'filled':''}" maxlength="4000" placeholder="记录目标、验收标准或其他说明，不显示在导出图中">${esc(t?.notes||'')}</textarea>`)}
-  </div>`;
-  const extra=t?extraButton('delTask','trash','删除','danger')+extraButton('splitOne','branch','拆分'):'';
-  modal(t?'编辑事项':'添加事项',body,t?'保存':'添加事项',()=>{
-    const name=inputName(),groupValue=$('#selGroup').value;
-    const dest=groupValue==='new'?makeGroup(inputName('#quickGroup'),nextColor()):groupBy(groupValue);
-    const start=snap(fromISO($('#start').value)),days=Number($('#days').value);
-    if(fromISO($('#end').value)!==lastDay(start,days))throw Error('请核对开始日期、结束日期和工期。');
-    const item=taskBy(tid)||makeTask(name,start,days);
-    commit(()=>{
-      if(groupValue==='new')plan.groups.push(dest);
-      const src=owner(item.id);
-      if(src&&src!==dest)src.items.splice(src.items.indexOf(item),1);
-      if(src!==dest)dest.items.push(item);
-      Object.assign(item,{name,start,days,notes:$('#notes').value.trim()||undefined});
-      folded.delete(dest.id);
-    },{fit:start<view.a||lastDay(start,days)>view.b});
-    focusRow(item.id);
-  },{extra,size:t?.notes?'large':''});
-  $('#selGroup').onchange=()=>{
-    $('#quickGroup').hidden=$('#selGroup').value!=='new';
-    if(!$('#quickGroup').hidden)$('#quickGroup').focus();
-  };
+function scheduleFields(s) {
+  return `<div class="dates">
+    ${field('开始日期',dateField('start',s.start))}${field('结束日期',dateField('end',endOf(s)))}
+    ${field('工期（天）',daysField(s.days),'daysfield')}
+  </div>
+  <div class="note" id="dateInfo"></div>
+  <label class="checkline"><input type="checkbox" id="milestone" ${s.milestone?'checked':''}><span class="mark">◆</span>标记为验收</label>`;
+}
+function readSchedule(){
+  const start=snap(fromISO($('#start').value)),days=Number($('#days').value);
+  if(fromISO($('#end').value)!==lastDay(start,days))throw Error('请核对开始日期、结束日期和工期。');
+  return {start,days,milestone:$('#milestone').checked||undefined};
+}
+function bindDates(){
   function sync(which){
     const start=fromISO($('#start').value),days=Number($('#days').value);
     if(!validDay(start)||!Number.isInteger(days)||days<1||days>MAX_DAYS)return;
@@ -968,10 +1042,78 @@ function editTask(tid,gid){
   $('#end').onchange=()=>sync('end');
   $('#days').oninput=()=>sync('days');
   sync();
+}
+function segmentList(t){
+  const rows=[...t.segments].sort((a,b)=>a.start-b.start).map(s=>`<div>
+    <span class="ellipsis">${s.milestone?'◆ ':''}${esc(s.name)}</span>
+    <span>${short(s.start)} – ${short(endOf(s))}</span><b>${s.days} 天</b></div>`);
+  return `<details class="segmentsList" open><summary>${rows.length} 个时间段 · 合计 ${effort(t)} 天</summary>${rows.join('')}</details>`;
+}
+function editTask(tid,gid){
+  const t=taskBy(tid);
+  const g=owner(tid)||groupBy(gid)||plan.groups.at(-1);
+  const plain=!t||single(t);
+  const first=t?t.segments[0]:makeSegment('',snap(g?.items.length?range(g.items).b+1:plan.base));
+  const options=plan.groups.map(o=>`<option value="${o.id}" ${g===o?'selected':''}>${esc(o.name)}</option>`).join('');
+  const defaultGroup=g?'':'计划事项';
+  const body=`<div class="fields">
+    ${field('事项名称',nameField(t?.name,'例如：整理访谈记录'))}
+    ${field('所属分组',`<select id="selGroup">${options}<option value="new">＋ 新建分组</option></select>`)}
+    <input id="quickGroup" value="${defaultGroup}" maxlength="100" aria-label="新分组名称" placeholder="输入新分组名称" ${g?'hidden':''}>
+    ${plain?scheduleFields(first):segmentList(t)}
+    ${field('备注（可选）',`<textarea id="notes" class="${t?.notes?'filled':''}" maxlength="4000" placeholder="记录目标、验收标准或其他说明，不显示在导出图中">${esc(t?.notes||'')}</textarea>`)}
+  </div>`;
+  const extra=t?extraButton('delTask','trash',plain?'删除':'删除整行','danger')+(plain?extraButton('splitOne','branch','拆分'):''):'';
+  modal(t?'编辑事项':'添加事项',body,t?'保存':'添加事项',()=>{
+    const name=inputName(),groupValue=$('#selGroup').value;
+    const dest=groupValue==='new'?makeGroup(inputName('#quickGroup'),nextColor()):groupBy(groupValue);
+    const schedule=plain?readSchedule():null;
+    const item=taskBy(tid)||makeRow(name,[first]);
+    commit(()=>{
+      if(groupValue==='new')plan.groups.push(dest);
+      const src=owner(item.id);
+      if(src&&src!==dest)src.items.splice(src.items.indexOf(item),1);
+      if(src!==dest)dest.items.push(item);
+      if(plain)Object.assign(item.segments[0],schedule,{name});
+      Object.assign(item,{name,notes:$('#notes').value.trim()||undefined});
+      folded.delete(dest.id);
+    },{fit:plain&&(schedule.start<view.a||endOf(schedule)>view.b)});
+    focusRow(item.id);
+  },{extra,size:t?.notes?'large':''});
+  $('#selGroup').onchange=()=>{
+    $('#quickGroup').hidden=$('#selGroup').value!=='new';
+    if(!$('#quickGroup').hidden)$('#quickGroup').focus();
+  };
+  if(plain)bindDates();
   if(t){
     $('#delTask').onclick=()=>{commit(()=>{const src=owner(tid);src.items=src.items.filter(item=>item.id!==tid)});dlg.close();notify('已删除事项，可撤销')};
-    $('#splitOne').onclick=()=>compose('split',{...t,notes:$('#notes').value.trim()});
+    if(plain)$('#splitOne').onclick=()=>compose('split',{...t,notes:$('#notes').value.trim()});
   }
+}
+function editSegment(tid,sid,date){
+  const t=taskBy(tid),s=segmentBy(t,sid);
+  if(s&&single(t))return editTask(tid);
+  const draft=s||makeSegment('',snap(date??range([t]).b+1));
+  const body=`<div class="fields">
+    ${field('时间段名称 · '+esc(t.name),nameField(draft.name,'例如：第一轮评审'))}
+    ${scheduleFields(draft)}
+  </div>`;
+  const canDelete=s&&t.segments.length>1;
+  const extra=canDelete?extraButton('delSegment','trash','删除此段','danger'):'';
+  modal(s?'编辑时间段':'添加时间段',body,s?'保存':'添加时间段',()=>{
+    const next={id:draft.id,name:inputName(),...readSchedule()};
+    commit(()=>{
+      const row=taskBy(tid);
+      if(s)Object.assign(segmentBy(row,sid),next);
+      else row.segments.push(next);
+    },{fit:next.start<view.a||endOf(next)>view.b});
+    focusRow(tid,next.id);
+  },{extra});
+  bindDates();
+  if(canDelete)$('#delSegment').onclick=()=>{
+    commit(()=>{const row=taskBy(tid);row.segments=row.segments.filter(part=>part.id!==sid)});
+    dlg.close();notify('已删除该时间段，可撤销');
+  };
 }
 function calendarFields(p,compact){
   const days=WEEK.map((w,i)=>`<button type="button" data-week="${i}" aria-pressed="${p.week.includes(i)}">周${w}</button>`).join('');
@@ -1028,11 +1170,11 @@ function bindCalendar(p,changed){
 function calendarDialog(){
   const draft={week:[...plan.week],off:[...plan.off]};
   modal('工作日历',`<div class="fields">${calendarFields(draft,false)}
-    <p class="note info">事项的工作天数保持不变。开始日遇休息日会顺延，结束日按新日历重算。节假日请手动添加。</p></div>`,'应用日历',()=>{
+    <p class="note info">各时间段的工期保持不变。开始日遇休息日会顺延，结束日按新日历重算。节假日请手动添加。</p></div>`,'应用日历',()=>{
     if(!flush())return false;
     commit(()=>{
       plan.week=draft.week;plan.off=draft.off;
-      for(const g of plan.groups)for(const t of g.items)t.start=snap(t.start);
+      for(const g of plan.groups)for(const t of g.items)for(const s of t.segments)s.start=snap(s.start);
     },{fit:true});
   });
   const flush=bindCalendar(draft,()=>{});
@@ -1064,7 +1206,7 @@ function parseList(s){
 function compose(kind,original){
   const fresh=kind==='new',split=kind==='split';
   const p=fresh?makePlan('',today()):plan;
-  const base=split?original.start:p.base;
+  const base=split?original.segments[0].start:p.base;
   const caption=fresh?'新建计划':split?'拆分事项':'拆分任务';
   const submit=fresh?'创建计划':split?'替换原事项':'添加到计划';
   const scope=fresh?'计划名称':split?'原事项':'任务名称';
@@ -1090,8 +1232,9 @@ function compose(kind,original){
       <p class="note" id="draftNote"></p><div id="draftList"></div>
       <button class="extra" id="moreDraft" type="button">${icon('plus')}添加一项</button>
     </div>
+    <label class="checkline"><input type="checkbox" id="sameRow">放在同一行，每项作为独立时间段</label>
     <div id="draftStats" class="note info"></div>
-    ${original?.notes?'<div class="note">原事项的备注将保留在第一项中。</div>':''}
+    ${original?.notes?'<div class="note">分行时，原备注保留在第一项中。</div>':''}
   </div>`;
   modal(caption,body,submit,()=>{
     const name=inputName();
@@ -1100,8 +1243,9 @@ function compose(kind,original){
       if(!parseInput())return false;
     }
     const start=fromISO($('#base').value);
-    const items=arrange(true);
-    if(!items.length)throw Error('请添加至少一个事项。');
+    const steps=arrange(true);
+    if(!steps.length)throw Error('请添加至少一个事项。');
+    const items=$('#sameRow').checked?[makeRow(name,steps.flatMap(t=>t.segments))]:steps;
     if(fresh){
       p.title=name;p.base=start;p.groups=[makeGroup('计划事项',0,items)];
       switchPlan(p);
@@ -1135,7 +1279,7 @@ function compose(kind,original){
       if(!Number.isInteger(days)||days<1||days>MAX_DAYS)throw Error('工期需为正整数。');
       const t=makeTask(name,start,days);
       result.push(t);
-      if($('#draftOrder').value==='series')start=snap(endOf(t,p)+1,1,p);
+      if($('#draftOrder').value==='series')start=snap(endOf(t.segments[0],p)+1,1,p);
     }
     return result;
   }
@@ -1143,8 +1287,9 @@ function compose(kind,original){
     let msg;
     try{
       const r=range(arrange(false),p);
-      msg=r.total?`${r.total} 个事项 · ${r.days} 个工作日 · ${dateText(r.a)} – ${dateText(r.b)}`:'输入名称自动拆分，或添加自己的事项。';
-      if(split&&r.total)msg+=`。确认后替换原事项（${original.days} 天）。`;
+      const unit=$('#sameRow').checked?'个时间段':'个事项';
+      msg=r.total?`${r.total} ${unit} · ${r.days} 个工作日 · ${dateText(r.a)} – ${dateText(r.b)}`:'输入名称自动拆分，或添加自己的事项。';
+      if(split&&r.total)msg+=`。确认后替换原事项（${effort(original)} 天）。`;
     }catch(e){msg=e.message}
     $('#draftStats').textContent=msg;
   }
@@ -1192,7 +1337,7 @@ function compose(kind,original){
     touched=false;$('#manual').hidden=true;suggest();
   };
   $('#name').oninput=()=>{if(!touched&&template.value==='auto')suggest()};
-  $('#base').onchange=$('#draftOrder').onchange=stats;
+  $('#base').onchange=$('#draftOrder').onchange=$('#sameRow').onchange=stats;
   $('#moreDraft').onclick=()=>{
     if(list.childElementCount>=MAX_ROWS-1){problem('已达到事项数量上限。');return}
     touched=true;line('',1);list.lastElementChild.querySelector('input').focus();stats();
@@ -1218,7 +1363,7 @@ function showHint(message,x,y){
   hint.style.top=(y<52?y+29:y-hint.offsetHeight-12)+'px';
 }
 function scheduleText(t){
-  return `${short(t.start)} 周${WEEK[weekDay(t.start)]} – ${short(endOf(t))} 周${WEEK[weekDay(endOf(t))]} · ${t.days} 天`;
+  return `${t.name} · ${short(t.start)} 周${WEEK[weekDay(t.start)]} – ${short(endOf(t))} 周${WEEK[weekDay(endOf(t))]} · ${t.days} 天`;
 }
 function dropPoint(y){
   const rows=$$('#table .r:not(.axis)');
@@ -1261,10 +1406,11 @@ function beginDrag(e) {
   const control=e.target.closest('.bar,.handle');
   if(!control||e.button!==0||!e.isPrimary||drag)return;
   const row=control.closest('.task'),t=taskBy(row.dataset.tid);
-  const bar=row.querySelector('.bar');
-  const mode=control.classList.contains('handle')?'order':e.target.dataset.edge||'move';
-  drag={control,row,t,bar,mode,pointer:e.pointerId,x:e.clientX,y:e.clientY,initial:$('#scroll').scrollLeft,
-    width:row.querySelector('.track').clientWidth,trial:{...t},active:false,slot:null};
+  const bar=control.matches('.bar')?control:null;
+  const s=bar?segmentBy(t,bar.dataset.sid):null;
+  const mode=bar?e.target.dataset.edge||'move':'order';
+  drag={control,row,t,s,bar,mode,pointer:e.pointerId,x:e.clientX,y:e.clientY,initial:$('#scroll').scrollLeft,
+    width:row.querySelector('.track').clientWidth,trial:s,active:false,slot:null};
   control.setPointerCapture(e.pointerId);
   e.preventDefault();
 }
@@ -1273,12 +1419,13 @@ function moveDrag(e) {
     const bar=e.target.closest?.('.bar');
     if(bar&&e.pointerType==='mouse'){
       const t=taskBy(bar.closest('.task').dataset.tid);
-      showHint(scheduleText(t),e.clientX,bar.getBoundingClientRect().top);
+      const top=bar.getBoundingClientRect().top-(single(t)?0:24);
+      showHint(scheduleText(segmentBy(t,bar.dataset.sid)),e.clientX,top);
     }else hideHint();
     return;
   }
   if(e.pointerId!==drag.pointer||!e.isPrimary)return;
-  const {t,row,x,y,mode,width,bar}=drag;
+  const {t,s,row,x,y,mode,width,bar}=drag;
   if(!drag.active&&Math.hypot(e.clientX-x,e.clientY-y)<4)return;
   drag.active=true;
   document.body.classList.add('dragmode');
@@ -1289,17 +1436,17 @@ function moveDrag(e) {
     if(e.clientX>box.right-12)scroll.scrollLeft+=12;
     if(e.clientX<left+8)scroll.scrollLeft-=12;
     const delta=Math.round((e.clientX-x+scroll.scrollLeft-drag.initial)*view.n/width);
-    drag.trial=editDates(t,mode,delta);
+    drag.trial=editDates(s,mode,delta);
     const pos=measureBar(drag.trial,width);
     bar.classList.add('dragging');
     bar.style.left=clamp(pos.left,0,width-4)+'px';
     bar.style.width=pos.width+'px';
-    bar.classList.toggle('compact',pos.width<58);
+    bar.classList.toggle('compact',single(t)&&pos.width<58);
     bar.classList.toggle('narrow',pos.width<23);
-    row.querySelector('.duration').textContent=drag.trial.days+' 天';
+    row.querySelector('.duration').textContent=(effort(t)-s.days+drag.trial.days)+' 天';
   }
   const line=$('#line');
-  if(mode==='order'||mode==='move'){
+  if(mode==='order'||(mode==='move'&&single(t))){
     if(e.clientY>box.bottom-18)scroll.scrollTop+=12;
     if(e.clientY<box.top+$('.axis').offsetHeight+14)scroll.scrollTop-=12;
     const rect=row.getBoundingClientRect();
@@ -1319,26 +1466,32 @@ function moveDrag(e) {
 }
 function finishDrag(e,abort=false) {
   if(!drag||(e&&drag.pointer!==e.pointerId))return;
-  const {control,pointer,t,trial,active,slot,mode}=drag;
+  const {control,pointer,t,s,trial,active,slot,mode}=drag;
   drag=null;
   document.body.classList.remove('dragmode','resize');
   if(control.hasPointerCapture(pointer))control.releasePointerCapture(pointer);
   const line=$('#line');line.hidden=true;document.body.append(line);
   hideHint();
   if(!active){
-    if(!abort&&mode!=='order')editTask(t.id);
+    if(!abort&&s)editSegment(t.id,s.id);
     return;
   }
   if(abort){drawTable();return}
   try{
     commit(()=>{
-      Object.assign(t,trial);
+      if(s)Object.assign(s,trial);
       if(slot)place(t,slot);
     },{fit:mode!=='order'&&(trial.start<view.a||endOf(trial)>view.b)});
-    focusRow(t.id);
+    focusRow(t.id,s?.id);
   }catch(err){drawTable();notify(err.message)}
 }
 const table=$('#table');
+table.addEventListener('dblclick',e=>{
+  if(!e.target.matches('.task .track')||drag||dlg.open)return;
+  const box=e.target.getBoundingClientRect();
+  const date=view.a+Math.floor((e.clientX-box.left)*view.n/box.width);
+  editSegment(e.target.closest('.task').dataset.tid,null,date);
+});
 table.addEventListener('pointerdown',beginDrag);
 window.addEventListener('pointermove',moveDrag);
 window.addEventListener('pointerup',e=>finishDrag(e));
@@ -1351,6 +1504,7 @@ table.addEventListener('click',e=>{
   switch(action){
     case 'edit':editTask(tid);break;
     case 'add':editTask(null,gid);break;
+    case 'addSegment':editSegment(tid);break;
     case 'group':editGroup(gid);break;
     case 'break':compose('group');break;
     case 'fold':if(folded.has(gid))folded.delete(gid);else folded.add(gid);drawTable();break;
@@ -1358,7 +1512,7 @@ table.addEventListener('click',e=>{
       if(plan.groups.every(g=>folded.has(g.id)))folded.clear();
       else plan.groups.forEach(g=>folded.add(g.id));
       drawTable();break;
-    case 'reveal':showDate(taskBy(tid).start);break;
+    case 'reveal':showDate(segmentBy(taskBy(tid),e.target.closest('[data-sid]').dataset.sid).start);break;
   }
 });
 table.addEventListener('keydown',e=>{
@@ -1366,11 +1520,12 @@ table.addEventListener('keydown',e=>{
   if((!bar&&!handle)||drag)return;
   const t=taskBy(e.target.closest('.task').dataset.tid);
   try{
-    if(bar&&['Enter',' '].includes(e.key)){e.preventDefault();editTask(t.id);return}
+    if(bar&&['Enter',' '].includes(e.key)){e.preventDefault();editSegment(t.id,bar.dataset.sid);return}
     if(bar&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();
-      const trial=editDates(t,e.shiftKey?'right':'move',e.key==='ArrowLeft'?-1:1);
-      commit(()=>Object.assign(t,trial),{reveal:trial.start});
+      const s=segmentBy(t,bar.dataset.sid);
+      const trial=editDates(s,e.shiftKey?'right':e.altKey?'left':'move',e.key==='ArrowLeft'?-1:1);
+      commit(()=>Object.assign(s,trial),{reveal:trial.start});
     }else if(handle&&['ArrowUp','ArrowDown'].includes(e.key)){
       e.preventDefault();
       const g=owner(t.id),i=g.items.indexOf(t),direction=e.key==='ArrowUp'?-1:1;
@@ -1382,20 +1537,14 @@ table.addEventListener('keydown',e=>{
       }
       commit(()=>place(t,goal));
     }else return;
-    focusRow(t.id);
-    $('#table [data-tid="'+t.id+'"] '+(bar?'.bar':'.handle'))?.focus({preventScroll:true});
+    focusRow(t.id,bar?.dataset.sid);
+    $('#table [data-tid="'+t.id+'"] '+(bar?`.bar[data-sid="${bar.dataset.sid}"]`:'.handle'))?.focus({preventScroll:true});
   }catch(err){notify(err.message)}
 });
 
 // Render the whole plan, not the scrolled viewport. No external SVG resources.
 function picture(){
   const r=summary(),v=allFrame(r,true),{ticks,bands}=axisData(v);
-  const family='Inter, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif';
-  const ctx=document.createElement('canvas').getContext('2d');
-  function widthOf(text,size,weight=400){
-    ctx.font=`${weight} ${size}px ${family}`;
-    return ctx.measureText(text).width;
-  }
   function wrap(text,size,weight,limit) {
     const lines=[];
     let line='';
@@ -1406,18 +1555,24 @@ function picture(){
     return [...lines,line];
   }
   const margin=42,left=401,tx=margin+left;
-  const step=v.mode==='day'?44:v.mode==='week'?68:54;
-  const tw=Math.max(912,step*ticks.length),right=tx+tw,w=right+margin;
+  const step=v.mode==='day'?44:v.mode==='week'?(r.count>r.total?96:68):54;
+  let tw=Math.max(912,step*ticks.length);
+  for(const g of plan.groups)for(const t of g.items)if(!single(t)){
+    for(const s of t.segments)tw=Math.max(tw,Math.ceil(widthOf(s.name,13,600))+100);
+  }
+  const right=tx+tw,w=right+margin;
   const dateWidth=135;
-  const title=wrap(plan.title,32,700,w-margin*2-345);
+  const stats=`${itemCount(r)}　·　${r.days} 个工作日`;
+  const title=wrap(plan.title,32,700,w-margin*2-widthOf(stats,17,600)-32);
   const top=98+title.length*40,headH=v.mode==='day'?78:66;
   const rows=[];
   let cursor=top+headH;
   function addRow(g,t) {
     const name=t?t.name:g.name,size=t?14:15,weight=t?450:650;
     const lines=wrap(name,size,weight,left-dateWidth-107);
-    const height=Math.max(t?49:42,lines.length*21+18);
-    rows.push({g,t,name,size,weight,lines,height,y:cursor});
+    const layout=t?layoutSegments(t,tw,v,true):null;
+    const height=Math.max(layout?.detailed?LANE*layout.lanes:t?49:42,lines.length*21+18);
+    rows.push({g,t,size,weight,lines,height,layout,y:cursor});
     cursor+=height;
   }
   for(const g of plan.groups){
@@ -1450,14 +1605,15 @@ function picture(){
   rect(0,0,w,h,'url(#bg)');
   rect(margin,28,175,34,'url(#tag)',8);
   middle(margin+87.5,45,`每周 ${plan.week.length} 个工作日`,15,'#fff',650);
+  if(r.milestones)text(margin+196,45,'◆ 验收',14,gold,600);
   text(right,45,`${dateText(r.a)}  —  ${dateText(r.b)}`,16,cyan,600,'end');
   title.forEach((s,i)=>text(margin,96+i*40,s,32,cyan,700));
-  text(right,98,`${r.total} 个事项　·　${r.days} 个工作日`,17,gold,600,'end');
+  text(right,98,stats,17,gold,600,'end');
   rect(margin,top,right-margin,cursor-top,'#1b122d');
   rect(margin,top,right-margin,headH,'#302340');
   const dateX=tx-137,daysX=tx-39;
   text(margin+21,top+headH/2,'事项名称',14,muted,550);
-  middle(dateX,top+headH/2,'起止日期');
+  middle(dateX,top+headH/2,'日期范围');
   middle(daysX,top+headH/2,'工期');
   for(const b of bands){
     if(b.a!==v.a)stroke(xAt(b.a),top,xAt(b.a),top+31);
@@ -1468,11 +1624,11 @@ function picture(){
     if(t.rest)rect(x,top+31,edge-x,cursor-top-31,'#120e24');
     if(t.a!==v.a)stroke(x,top+31,x,cursor,t.monday?rule:'#392b4b');
     if(t.caption)middle(cx,top+44,t.caption,11.5,'#baafcd',400);
-    middle(cx,top+headH-(t.caption?14:17),t.label,13,t.rest?'#ab9ebf':ink,550);
+    middle(cx,top+headH-(t.caption?14:17),t.label+(t.rest&&!t.caption?' 休':''),13,t.rest?'#ab9ebf':ink,550);
   }
   stroke(tx,top+31,right,top+31);
   for(const row of rows){
-    const {t,g,lines,size,weight,y,height}=row,cy=y+height/2;
+    const {t,g,lines,size,weight,y,height,layout}=row,cy=y+height/2;
     const [,strong,,tone]=palettes[g.color];
     if(!t){
       rect(margin,y,right-margin,height,'#2b1f3e');
@@ -1485,22 +1641,32 @@ function picture(){
     }else{
       const sameYear=parts(r.a)[0]===parts(r.b)[0];
       const fmt=d=>sameYear?short(d):iso(d).slice(2).replaceAll('-','/');
-      middle(dateX,cy,fmt(t.start)+' – '+fmt(endOf(t)),sameYear?13:11.5,muted,400);
-      middle(daysX,cy,t.days+' 天',13,gold,600);
-      const pos=measureBar(t,tw,v);
-      const x=clamp(tx+pos.left,tx,right-pos.width);
-      rect(x,cy-15.5,pos.width,31,`url(#bar${g.color})`,Math.min(7,pos.width/2));
-      const labelWidth=widthOf(t.name,13,600)+16;
-      if(labelWidth<=pos.width)middle(x+pos.width/2,cy,t.name,13,tone,600);
-      else if(labelWidth<right-x-pos.width)text(x+pos.width+9,cy,t.name,13,strong,500);
-      else if(labelWidth<x-tx)text(x-9,cy,t.name,13,strong,500,'end');
+      const {a,b}=range([t]);
+      middle(dateX,cy,fmt(a)+' – '+fmt(b),sameYear?13:11.5,muted,400);
+      middle(daysX,cy,effort(t)+' 天',13,gold,600);
+      for(const {s,pos,center,lane} of layout.pieces){
+        const x=clamp(tx+pos.left,tx,right-pos.width);
+        const fill=`url(#bar${g.color})`;
+        if(layout.detailed){
+          const mid=y+height*(lane+.5)/layout.lanes;
+          rect(x,mid+1,pos.width,17,fill,Math.min(5,pos.width/2));
+          const label=`${s.milestone?'◆ ':''}${s.name}  ${s.days}天`;
+          middle(tx+center,mid-11,label,13,s.milestone?gold:ink,600);
+        }else{
+          rect(x,cy-15.5,pos.width,31,fill,Math.min(7,pos.width/2));
+          const labelWidth=widthOf(s.name,13,600)+16;
+          if(labelWidth<=pos.width)middle(x+pos.width/2,cy,s.name,13,tone,600);
+          else if(labelWidth<right-x-pos.width)text(x+pos.width+9,cy,s.name,13,strong,500);
+          else if(labelWidth<x-tx)text(x-9,cy,s.name,13,strong,500,'end');
+        }
+      }
     }
     lines.forEach((s,i)=>text(margin+40,cy+(i-(lines.length-1)/2)*21,s,size,t?ink:strong,weight));
     stroke(margin,y,right,y,rule);
   }
   stroke(tx,top,tx,cursor);
   svg.push(`<rect x="${margin}" y="${top}" width="${right-margin}" height="${cursor-top}" fill="none" stroke="${rule}"/>`);
-  const xml=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${family}"><title>${esc(plan.title)}</title>${svg.join('')}</svg>`;
+  const xml=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${esc(family)}"><title>${esc(plan.title)}</title>${svg.join('')}</svg>`;
   return {w,h,blob:new Blob([xml],{type:'image/svg+xml;charset=utf-8'})};
 }
 function exportDialog(){
@@ -1611,10 +1777,11 @@ window.addEventListener('drop',e=>{
 function help(){
   modal('使用帮助',`<div class="tips">
     <b>新建计划</b><span>输入计划名称，按本地模板生成建议事项，或选择「从空白开始」。计划在「我的计划」中切换。</span>
-    <b>拆分任务</b><span>输入任务名称或粘贴多行清单，可给每行加上工期，如“绘制原型 2天”。也可以点已有事项，再选「拆分」。</span>
-    <b>调整排期</b><span>拖动色条移动日期，拖动两端调整工期。点事项可直接填写起止日期，拖动左侧手柄可跨组排序。</span>
+    <b>拆分任务</b><span>输入任务名称或粘贴清单，如“绘制原型 2天”。勾选「放在同一行」可把各项排成独立的时间段。</span>
+    <b>添加时间段</b><span>点击行内的 ＋，或双击该行时间轴的空白处。点色条可修改名称、日期和验收标记，点行名可编辑备注。</span>
+    <b>调整排期</b><span>拖动一个色条或其上方标签，只移动这一段。拉动两端调整工期。重叠的时间段会分层显示，左侧天数为各段工期之和。</span>
     <b>工作日历</b><span>工期包含首尾工作日，不计灰色休息日。请按所在地的放假安排添加节假日。</span>
-    <b>键盘</b><span>选中色条后用 ← → 移动，按住 Shift 调整结束日。选中排序手柄后用 ↑ ↓ 排序。Ctrl / ⌘ Z 撤销，Esc 取消拖动。</span>
+    <b>键盘</b><span>选中色条后用 ← → 移动，按住 Alt 调整开始日，按住 Shift 调整结束日。选中排序手柄后用 ↑ ↓ 排序。Ctrl / ⌘ Z 撤销，Esc 取消拖动。</span>
     <b>保存与分享</b><span>计划仅存于当前浏览器。点「我的计划」下载 JSON 备份，拖到编辑器中即可导入。点击事项名可编辑备注，备注保存在 JSON 中，不显示在导出图中。</span>
   </div>`,'知道了',()=>{}, {cancel:'',size:'large'});
 }
